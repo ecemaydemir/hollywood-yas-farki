@@ -1,51 +1,72 @@
-# Hollywood'da Yaş Farkı: Hipotez Testleri
+# Hollywood Filmlerinde Çiftlerin Yaş Farkı Üzerine Hipotez Testleri
 
-BLM2011 İstatistik ve Olasılık Hesapları proje ödevi.
+Yıldız Teknik Üniversitesi, Bilgisayar Mühendisliği Bölümü  
+BLM2011 İstatistik ve Olasılık Hesapları, Proje Ödevi, Aralık 2026
 
-## [Arayüzü aç](https://ecemaydemir.github.io/hollywood-yas-farki/)
+**Web arayüzü:** [https://ecemaydemir.github.io/hollywood-yas-farki/](https://ecemaydemir.github.io/hollywood-yas-farki/)
 
-Kurulum gerekmez. `index.html` dosyası indirilip çift tıklanarak internetsiz de açılabilir. Test istatistikleri ve
-p-değerleri sayfanın içinde formüllerle hesaplanır; SciPy ve statsmodels sonuçları Python kodundan alınmıştır.
+## Projenin Amacı
 
-## Python sürümünü çalıştırma
+Bu çalışmada, Hollywood filmlerinde romantik ilişki yaşayan karakterleri canlandıran oyuncuların yaşları incelenmiştir. Veri setine beş hipotez testi uygulanmış, sonuçlar 0,01, 0,05 ve 0,10 anlamlılık düzeylerinde karşılaştırılmıştır.
 
-Python 3.10 veya üstü gerekir. Yeşil **Code** düğmesinden **Download ZIP** ile depoyu indirip açın.
-Terminalde bu klasöre girip sırayla yazın:
+## Veri Seti
+
+Çalışmada, TidyTuesday projesi kapsamında yayımlanan [Hollywood Age Gaps](https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-02-14) veri seti kullanılmıştır. Veri seti, 1935-2022 yılları arasındaki 830 filmden 1155 çift içermektedir. Analiz, 1132 kadın-erkek çifti üzerinde gerçekleştirilmiştir.
+
+## Araştırma Soruları ve Sonuçlar
+
+Kararlar 0,05 anlamlılık düzeyi için verilmiştir.
+
+| No | Test | Araştırma sorusu | Test istatistiği | p-değeri | Karar |
+|---|---|---|---|---|---|
+| 1 | Tek örneklem ortalama t-testi | Çiftlerin ortalama yaş farkı 10 yıldan farklı mıdır? | t = 1,456 | 0,1457 | H₀ reddedilemez |
+| 2 | Tek örneklem oran z-testi | Erkeğin daha büyük olduğu çiftlerin oranı %75'ten büyük müdür? | z = 4,668 | < 0,001 | H₀ reddedilir |
+| 3 | Bağımsız iki örneklem ortalama t-testi | Ortalama yaş farkı, 2000 öncesi filmlerle 2000 ve sonrası filmlerde farklı mıdır? | t = 5,540 | < 0,001 | H₀ reddedilir |
+| 4 | Bağımlı iki örneklem ortalama t-testi | Aynı çiftteki erkek ve kadın oyuncunun yaş ortalaması farklı mıdır? | t = 28,070 | < 0,001 | H₀ reddedilir |
+| 5 | İki örneklem oran z-testi | Erkeğin daha büyük olduğu çiftlerin oranı, 2010 öncesi filmlerle 2010 ve sonrası filmlerde farklı mıdır? | z = 2,449 | 0,0143 | H₀ reddedilir |
+
+Beşinci testte H₀, 0,01 anlamlılık düzeyinde reddedilememektedir.
+
+## Yöntem
+
+Betimsel istatistikler ve test istatistikleri formüllerle kodlanmıştır. Kritik değerler ve p-değerleri için teorik dağılımlar SciPy kütüphanesinden alınmıştır. Sonuçlar, SciPy ve statsmodels kütüphanelerinin hazır test fonksiyonlarıyla doğrulanmıştır.
+
+## Arayüzün Kullanımı
+
+### Web Arayüzü
+
+Web arayüzü kurulum gerektirmez ve yukarıdaki bağlantıdan açılabilir. `index.html` dosyası indirilerek internet bağlantısı olmadan da kullanılabilir. Bu arayüzde hesaplamalar sayfanın içinde yapılmakta, doğrulama tablosundaki kütüphane sonuçları ise Python kodundan alınmaktadır.
+
+### Python Arayüzü
+
+Kütüphane doğrulaması, Python arayüzünde canlı olarak çalıştırılabilir. Python 3.10 veya üzeri bir sürüm gereklidir. Depo, **Code > Download ZIP** seçeneğiyle indirilip açıldıktan sonra proje klasöründe aşağıdaki komutlar çalıştırılır:
 
 ```
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Arayüz tarayıcıda açılır. Açılmazsa `http://localhost:8501` adresine gidin.
-Mac'te `python` yerine `python3` yazın. Kapatmak için terminalde Ctrl + C'ye basın.
+Arayüz `http://localhost:8501` adresinde açılır. macOS işletim sisteminde `python` yerine `python3` komutu kullanılmalıdır.
 
-## Sayfalar
+### Arayüz Bölümleri
 
-| Sayfa | İçerik |
+| Bölüm | İçerik |
 |---|---|
-| Veri seti | Kaynak, değişkenler, ön işleme adımları, veri tablosu |
-| Betimsel istatistikler | Seçilen değişkenin istatistikleri, histogramı, kutu grafiği, kovaryans matrisi |
-| Hipotez testleri | Test ve anlamlılık düzeyi seçilir; hipotezler, varsayımlar, hesap, grafik ve karar görünür |
-| Karşılaştırma | Beş testin 0,01 / 0,05 / 0,10 düzeylerindeki kararları |
+| Veri seti | Veri kaynağı, değişkenler, ön işleme adımları ve veri tablosu |
+| Betimsel istatistikler | Değişkenlere ait istatistikler, histogram, kutu grafiği ve kovaryans matrisi |
+| Hipotez testleri | Hipotezler, varsayımlar, hesaplama, dağılım grafiği, karar ve doğrulama |
+| Karşılaştırma | Beş testin üç anlamlılık düzeyindeki kararları |
 
-Hipotez testleri sayfasındaki "Test ayarlarını değiştir" bölümünden sınanan değer ve testin yönü
-değiştirilebilir. Başlangıç ayarları raporda kullanılan ayarlardır.
+## Dosya Yapısı
 
-## Dosyalar
-
-| Dosya | Görevi |
+| Dosya | Açıklama |
 |---|---|
-| `index.html` | Kurulum gerektirmeyen web arayüzü |
-| `app.py` | Python (Streamlit) arayüzü |
-| `veri.py` | Verinin okunması ve ön işleme |
-| `hesaplar.py` | Formüllerle hesaplama ve hazır kütüphaneyle doğrulama |
-| `testler.py` | Araştırma soruları, hipotezler, varsayımlar, yorumlar |
-| `grafikler.py` | Grafikler |
-| `ek_kontrol.py` | Oran testlerinde bağımsızlık kontrolü (`python ek_kontrol.py`) |
+| `index.html` | Web arayüzü |
+| `app.py` | Python arayüzü |
+| `veri.py` | Verinin okunması ve ön işlenmesi |
+| `hesaplar.py` | Betimsel istatistikler, test istatistikleri ve kütüphane doğrulaması |
+| `testler.py` | Araştırma soruları, hipotezler, varsayımlar ve yorumlar |
+| `grafikler.py` | Grafiklerin oluşturulması |
+| `ek_kontrol.py` | Oran testleri için bağımsızlık varsayımı kontrolü |
+| `requirements.txt` | Gerekli Python kütüphaneleri |
 | `data/age_gaps.csv` | Veri seti |
-
-## Veri seti
-
-Hollywood Age Gaps, TidyTuesday (14 Şubat 2023):
-https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-02-14
